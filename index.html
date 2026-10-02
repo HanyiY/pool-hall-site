@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Pool Hall | Pool Hall in City, ST</title>
+<meta name="description" content="Pool and snooker tables by the hour in City, ST. See prices, hours, and directions.">
+<meta property="og:title" content="Your Pool Hall">
+<meta property="og:description" content="Pool and snooker tables by the hour in City, ST.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0e5a43; --felt-deep:#0a4332; --chalk:#eef3f2; --ink:#14201b;
+    --muted:#52625b; --yellow:#f2c230; --line:#d3dedb; --card:#ffffff;
+    --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--chalk);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  .hero{background:var(--felt);color:#fff;padding:56px 0 64px}
+  .hero .wrap{display:grid;gap:40px;align-items:center}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,5rem);line-height:.98;letter-spacing:-.02em;margin:0 0 16px}
+  .hero p{font-size:1.15rem;max-width:30ch;margin:0 0 28px;color:#d6ebe2}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem}
+  .btn.primary{background:var(--yellow);color:#241c00}
+  .btn.ghost{border:2px solid #ffffff88;color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  .rack{display:flex;flex-direction:column;align-items:center;gap:calc(var(--b) * -.13);--b:clamp(40px,11vw,62px);justify-self:center}
+  .rack .row{display:flex;gap:calc(var(--b) * .04)}
+  .ball{width:var(--b);height:var(--b);border-radius:50%;display:grid;place-items:center;
+        box-shadow:inset -4px -6px 10px #0000003d, inset 3px 3px 6px #ffffff40}
+  .ball span{width:46%;height:46%;border-radius:50%;background:#fff;color:#111;font:700 calc(var(--b) * .24)/1 var(--display);display:grid;place-items:center}
+
+  /* Sections */
+  section{padding:56px 0}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em;margin:0 0 24px}
+  .tables{display:grid;gap:14px}
+  .trow{background:var(--card);border-radius:16px;padding:20px 22px;display:grid;gap:4px;grid-template-columns:1fr auto;align-items:baseline}
+  .trow h3{margin:0;font-family:var(--display);font-size:1.3rem}
+  .trow .price{font-family:var(--display);font-weight:800;font-size:1.5rem;text-align:right}
+  .trow .meta{color:var(--muted);grid-column:1 / -1;font-size:.95rem}
+  .deals{margin-top:28px;display:grid;gap:12px}
+  .deal{border-left:6px solid var(--yellow);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0}
+  .deal b{font-family:var(--display)}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .gallery figure{margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#cfdcd8,#e3ebe8);display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  .visit{display:grid;gap:32px}
+  .hours{margin:0;padding:0;list-style:none}
+  .hours li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hours li:last-child{border-bottom:0}
+  .contact p{margin:0 0 14px}
+  .contact .btn{margin:4px 8px 0 0}
+  .contact .btn.dark{background:var(--felt);color:#fff}
+  .contact .btn.outline{border:2px solid var(--felt);color:var(--felt)}
+  footer{background:var(--felt-deep);color:#b9d3c8;padding:28px 0;font-size:.9rem}
+
+  @media (min-width:760px){
+    .hero{padding:96px 0}
+    .hero .wrap{grid-template-columns:1.1fr .9fr}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    .visit{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 id="name">Your Pool Hall</h1>
+      <p id="tagline"></p>
+      <div class="btns">
+        <a class="btn primary" id="btn-dir" href="#visit" target="_blank" rel="noopener">Directions</a>
+        <a class="btn ghost" id="btn-call" href="#visit">Call</a>
+      </div>
+    </div>
+    <div class="rack" id="rack" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Tables and prices</h2>
+      <div class="tables" id="tables"></div>
+      <div class="deals" id="deals"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>Inside</h2>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <section id="visit" style="background:#fff">
+    <div class="wrap visit">
+      <div>
+        <h2>Hours</h2>
+        <ul class="hours" id="hours"></ul>
+      </div>
+      <div class="contact">
+        <h2>Find us</h2>
+        <p id="address"></p>
+        <a class="btn dark" id="dir2" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn outline" id="call2">Call</a>
+        <a class="btn outline" id="ig" target="_blank" rel="noopener" hidden>Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<script>
+/* Fallback copy of config.json, used if the file can't be loaded (e.g. opened by double-click). */
+const FALLBACK = {"name":"Your Pool Hall","tagline":"Pool tables, snooker, and cold drinks. Walk in anytime.","city":"City, ST","address":"123 Main St, City, ST 00000","phone":"(555) 123-4567","phoneRaw":"+15551234567","instagram":"yourpoolhall","hours":[{"day":"Mon – Thu","time":"4 PM – 12 AM"},{"day":"Fri – Sat","time":"2 PM – 2 AM"},{"day":"Sun","time":"2 PM – 11 PM"}],"tables":[{"type":"Pool tables","size":"9 ft","count":10,"price":"$14 / hour","note":"Up to 4 players"},{"type":"Snooker tables","size":"12 ft","count":2,"price":"$20 / hour","note":"Full-size"}],"deals":[{"title":"Happy hour","text":"Mon – Fri, 2 – 6 PM: $9 / hour on pool tables"},{"title":"Birthday parties","text":"Call us to book 2 or more tables for your group"}],"photos":[]};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function drawRack(){
+  const colors = ['#f2c230','#1f4fbf','#d43a2f','#5b2d8e','#e8812b','#1e7b45','#7a1f2b'];
+  const rows = [[1],[9,2],[10,8,3],[11,4,13,5],[6,14,7,12,15]];
+  $('rack').innerHTML = rows.map(r => '<div class="row">' + r.map(n => {
+    const c = n === 8 ? '#151515' : colors[(n - 1) % 7];
+    const bg = n > 8 ? `linear-gradient(#f4f4f0 0 24%, ${c} 24% 76%, #f4f4f0 76%)` : c;
+    return `<div class="ball" style="background:${bg}"><span>${n}</span></div>`;
+  }).join('') + '</div>').join('');
+}
+
+function render(c){
+  document.title = `${c.name} | Pool Hall in ${c.city}`;
+  $('name').textContent = c.name;
+  $('tagline').textContent = c.tagline;
+  const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.name + ' ' + c.address);
+  const tel = 'tel:' + c.phoneRaw;
+  ['btn-dir','dir2'].forEach(i => $(i).href = map);
+  ['btn-call','call2'].forEach(i => $(i).href = tel);
+  $('call2').textContent = 'Call ' + c.phone;
+  $('address').textContent = c.address;
+  if (c.instagram){ $('ig').hidden = false; $('ig').href = 'https://instagram.com/' + c.instagram; }
+
+  $('tables').innerHTML = c.tables.map(t => `
+    <div class="trow">
+      <h3>${esc(t.type)}</h3><div class="price">${esc(t.price)}</div>
+      <div class="meta">${esc(t.count)} tables · ${esc(t.size)}${t.note ? ' · ' + esc(t.note) : ''}</div>
+    </div>`).join('');
+  $('deals').innerHTML = (c.deals || []).map(d => `<div class="deal"><b>${esc(d.title)}.</b> ${esc(d.text)}</div>`).join('');
+  $('hours').innerHTML = c.hours.map(h => `<li><span>${esc(h.day)}</span><span>${esc(h.time)}</span></li>`).join('');
+
+  const photos = c.photos && c.photos.length ? c.photos : new Array(6).fill(null);
+  $('gallery').innerHTML = photos.map(p => p
+    ? `<figure><img src="${esc(p)}" alt="Inside ${esc(c.name)}" loading="lazy"></figure>`
+    : `<figure>Photo coming soon</figure>`).join('');
+  $('foot').textContent = `© ${new Date().getFullYear()} ${c.name} · ${c.address}`;
+
+  const ld = {"@context":"https://schema.org","@type":"EntertainmentBusiness","name":c.name,"telephone":c.phoneRaw,
+    "address":c.address,"url":location.href,"description":c.tagline};
+  const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld);
+  document.head.appendChild(s);
+}
+
+drawRack();
+fetch('config.json').then(r => r.json()).catch(() => FALLBACK).then(render);
+</script>
+</body>
+</html>
