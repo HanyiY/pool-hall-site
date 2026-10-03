@@ -1,0 +1,235 @@
+/* Shared code for every page. Content comes from config.js (window.SITE). */
+const S = window.SITE;
+const PAGE = document.body.dataset.page;
+
+const UI = {
+  home:       { zh: "首页",     en: "Home" },
+  about:      { zh: "关于我们", en: "About Us" },
+  membership: { zh: "会员",     en: "Membership" },
+  food:       { zh: "餐饮",     en: "Food" },
+  gallery:    { zh: "相册",     en: "Gallery" },
+  directions: { zh: "导航",     en: "Directions" },
+  call:       { zh: "致电",     en: "Call" },
+  welcome:    { zh: "欢迎光临", en: "Welcome" },
+  hours:      { zh: "营业时间", en: "Hours" },
+  findUs:     { zh: "联系我们", en: "Find us" },
+  address:    { zh: "地址",     en: "Address" },
+  phone:      { zh: "电话",     en: "Phone" },
+  wechat:     { zh: "微信",     en: "WeChat" },
+  social:     { zh: "社交媒体", en: "Social" },
+  certs:      { zh: "资质证书", en: "Certificates" },
+  join:       { zh: "欢迎致电或添加微信办理会员。", en: "Call or message us on WeChat to join." },
+  origMenu:   { zh: "查看原版菜单", en: "View original menu" },
+  soon:       { zh: "照片即将上传", en: "Photo coming soon" },
+  close:      { zh: "关闭",     en: "Close" }
+};
+const PAGES = [
+  ["home", "index.html"], ["about", "about.html"], ["membership", "membership.html"],
+  ["food", "food.html"], ["gallery", "gallery.html"]
+];
+
+let lang = (() => {
+  try { const saved = localStorage.getItem("lang"); if (saved === "zh" || saved === "en") return saved; } catch (e) {}
+  return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+})();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const t = v => v == null ? "" : (typeof v === "object" ? (v[lang] ?? v.en ?? v.zh ?? "") : String(v));
+const T = v => esc(t(v));  // translated and escaped, for HTML templates
+const mapsUrl = () => S.mapsUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(t(S.name) + " " + S.address);
+
+/* ---------- Nav and footer ---------- */
+function renderNav(){
+  $("nav").innerHTML = `
+    <div class="wrap">
+      <a class="brand" href="index.html">${T(S.name)}</a>
+      <nav class="links" aria-label="Main">
+        ${PAGES.map(([k, href]) => `<a href="${href}"${k === PAGE ? ' aria-current="page"' : ""}>${T(UI[k])}</a>`).join("")}
+      </nav>
+      <button class="lang" id="lang-btn" type="button" aria-label="Switch language">${lang === "zh" ? "EN" : "中文"}</button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>`;
+  $("lang-btn").onclick = () => setLang(lang === "zh" ? "en" : "zh");
+  $("menu-btn").onclick = () => {
+    const open = $("nav").classList.toggle("open");
+    $("menu-btn").setAttribute("aria-expanded", open);
+  };
+  $("foot").innerHTML = `<div class="wrap">© ${new Date().getFullYear()} ${T(S.name)} · ${esc(S.address)} · ${esc(S.phone)}</div>`;
+}
+
+function setLang(l){
+  lang = l;
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  render();
+}
+
+/* ---------- Lightbox ---------- */
+let lb = { list: [], i: 0 };
+function openLightbox(list, i){
+  lb = { list, i };
+  let box = $("lightbox");
+  if (!box){
+    box = document.createElement("div");
+    box.id = "lightbox"; box.className = "lightbox";
+    box.innerHTML = `<img alt=""><button class="x" type="button">×</button>
+      <button class="nav-btn prev" type="button" aria-label="Previous">‹</button>
+      <button class="nav-btn next" type="button" aria-label="Next">›</button>`;
+    document.body.appendChild(box);
+    box.onclick = e => { if (e.target === box) closeLightbox(); };
+    box.querySelector(".x").onclick = closeLightbox;
+    box.querySelector(".prev").onclick = () => stepLightbox(-1);
+    box.querySelector(".next").onclick = () => stepLightbox(1);
+    document.addEventListener("keydown", e => {
+      if ($("lightbox").hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+  }
+  box.hidden = false;
+  box.querySelector(".x").setAttribute("aria-label", t(UI.close));
+  box.querySelectorAll(".nav-btn").forEach(b => b.hidden = list.length < 2);
+  showLightbox();
+}
+function showLightbox(){ $("lightbox").querySelector("img").src = lb.list[lb.i]; }
+function stepLightbox(d){ lb.i = (lb.i + d + lb.list.length) % lb.list.length; showLightbox(); }
+function closeLightbox(){ $("lightbox").hidden = true; }
+
+/* Grid of zoomable images. items: [{src, caption}] */
+function tiles(items, extraClass = ""){
+  if (!items.length) return `<div class="tiles">${Array(6).fill(`<div class="tile empty">${T(UI.soon)}</div>`).join("")}</div>`;
+  const srcs = JSON.stringify(items.map(p => p.src)).replace(/"/g, "&quot;");
+  return `<div class="tiles">${items.map((p, i) => `
+    <figure class="tile ${extraClass}">
+      <button type="button" onclick="openLightbox(${srcs}, ${i})"><img src="${esc(p.src)}" alt="${T(p.caption) || T(S.name)}" loading="lazy"></button>
+      ${t(p.caption) ? `<figcaption>${T(p.caption)}</figcaption>` : ""}
+    </figure>`).join("")}</div>`;
+}
+
+/* ---------- Pages ---------- */
+function pageHead(key){ return `<header class="page-head"><div class="wrap"><h1>${T(UI[key])}</h1></div></header>`; }
+
+const RENDER = {
+  home(){
+    const socials = (S.socials || []).filter(s => s.url);
+    return `
+    <header class="hero" style="background-image:url('${esc(S.heroImage)}')">
+      <div class="wrap">
+        <h1>${T(S.name)}</h1>
+        <p>${T(S.tagline)}</p>
+        <div class="btns">
+          <a class="btn primary" href="${esc(mapsUrl())}" target="_blank" rel="noopener">${T(UI.directions)}</a>
+          <a class="btn ghost" href="tel:${esc(S.phoneRaw)}">${T(UI.call)}</a>
+        </div>
+      </div>
+    </header>
+    <section><div class="wrap">
+      <h2>${T(UI.welcome)}</h2>
+      <p class="lead">${T(S.intro)}</p>
+    </div></section>
+    <section style="padding-top:0"><div class="wrap grid2">
+      <div class="card">
+        <h2>${T(UI.hours)}</h2>
+        <ul class="hours">${S.hours.map(h => `<li><span>${T(h.day)}</span><span>${T(h.time)}</span></li>`).join("")}</ul>
+      </div>
+      <div class="card contact">
+        <h2 style="margin-bottom:4px">${T(UI.findUs)}</h2>
+        <div class="row"><span class="k">${T(UI.address)}</span><span class="v"><a href="${esc(mapsUrl())}" target="_blank" rel="noopener">${esc(S.address)}</a></span></div>
+        <div class="row"><span class="k">${T(UI.phone)}</span><span class="v"><a href="tel:${esc(S.phoneRaw)}">${esc(S.phone)}</a></span></div>
+        ${S.wechat && S.wechat.id ? `<div class="row"><span class="k">${T(UI.wechat)}</span><span class="v">${esc(S.wechat.id)}
+          ${S.wechat.qr ? `<img class="qr" src="${esc(S.wechat.qr)}" alt="WeChat QR code" onerror="this.hidden=true">` : ""}</span></div>` : ""}
+        ${socials.length ? `<div class="row"><span class="k">${T(UI.social)}</span><span class="v socials">
+          ${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${T(s.label)}</a>`).join("")}</span></div>` : ""}
+      </div>
+    </div></section>`;
+  },
+
+  about(){
+    const certs = (S.about.certs || []).map(c => ({ src: c.img, caption: c.title }));
+    return pageHead("about") + `
+    <section><div class="wrap">
+      <p class="lead">${T(S.about.text)}</p>
+    </div></section>
+    <section style="padding-top:0"><div class="wrap">
+      <h2>${T(UI.certs)}</h2>
+      ${tiles(certs, "cert")}
+    </div></section>`;
+  },
+
+  membership(){
+    return pageHead("membership") + `
+    <section><div class="wrap">
+      <div class="tiers">${S.membership.map(m => `
+        <div class="tier">
+          <h3>${T(m.name)}</h3>
+          ${t(m.price) ? `<div class="fee">${T(m.price)}</div>` : ""}
+          <ul>${(m.perks || []).map(p => `<li>${T(p)}</li>`).join("")}</ul>
+        </div>`).join("")}
+      </div>
+      <p class="note">${T(UI.join)} <a href="tel:${esc(S.phoneRaw)}">${esc(S.phone)}</a>${S.wechat && S.wechat.id ? ` · ${T(UI.wechat)}: ${esc(S.wechat.id)}` : ""}</p>
+    </div></section>`;
+  },
+
+  food(){
+    const menus = S.menuImages || [];
+    return pageHead("food") + `
+    <section><div class="wrap">
+      <div class="chips">${S.food.map((c, i) => `<a href="#cat-${i}">${T(c.category)}</a>`).join("")}</div>
+      ${S.food.map((c, i) => `
+        <div class="menu-cat" id="cat-${i}">
+          <h2>${T(c.category)}</h2>
+          <div class="items">${c.items.map(it => `
+            <div class="item">
+              ${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : ""}
+              <div class="txt"><b>${T(it.name)}</b>${t(it.desc) ? `<div class="desc">${T(it.desc)}</div>` : ""}</div>
+              <div class="price">${T(it.price)}</div>
+            </div>`).join("")}
+          </div>
+        </div>`).join("")}
+      ${menus.length ? `<p class="note"><button class="linkish" type="button" onclick='openLightbox(${esc(JSON.stringify(menus))}, 0)'>${T(UI.origMenu)}</button></p>` : ""}
+    </div></section>`;
+  },
+
+  gallery(){
+    const items = S.gallery || [];
+    const groups = [];
+    items.forEach(p => {
+      const key = t(p.group);
+      let g = groups.find(g => g.key === key);
+      if (!g) groups.push(g = { key, items: [] });
+      g.items.push(p);
+    });
+    return pageHead("gallery") + `
+    <section><div class="wrap">
+      ${groups.length
+        ? groups.map(g => `<div class="group">${g.key ? `<h2>${esc(g.key)}</h2>` : ""}${tiles(g.items)}</div>`).join("")
+        : tiles([])}
+    </div></section>`;
+  }
+};
+
+function addJsonLd(){
+  if (PAGE !== "home" || $("ld")) return;
+  const s = document.createElement("script");
+  s.type = "application/ld+json"; s.id = "ld";
+  s.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "EntertainmentBusiness",
+    name: S.name.en, description: S.tagline.en, telephone: S.phoneRaw, address: S.address,
+    url: location.href, hasMap: mapsUrl(),
+    sameAs: (S.socials || []).map(x => x.url).filter(Boolean)
+  });
+  document.head.appendChild(s);
+}
+
+function render(){
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = PAGE === "home"
+    ? `${t(S.name)} | ${t(S.city)}`
+    : `${t(UI[PAGE])} | ${t(S.name)}`;
+  renderNav();
+  $("main").innerHTML = RENDER[PAGE]();
+}
+
+render();
+addJsonLd();
