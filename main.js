@@ -46,7 +46,7 @@ const mapsUrl = () => S.mapsUrl || "https://www.google.com/maps/search/?api=1&qu
 function renderNav(){
   $("nav").innerHTML = `
     <div class="wrap">
-      <a class="brand" href="index.html">${T(S.name)}</a>
+      <a class="brand" href="index.html">${S.logo ? `<img src="${esc(S.logo)}" alt="${T(S.name)}">` : T(S.name)}</a>
       <nav class="links" aria-label="Main">
         ${PAGES.map(([k, href]) => `<a href="${href}"${k === PAGE ? ' aria-current="page"' : ""}>${T(UI[k])}</a>`).join("")}
       </nav>
@@ -153,6 +153,7 @@ const RENDER = {
     const certs = (S.about.certs || []).map(c => ({ src: c.img, caption: c.title }));
     return pageHead("about") + `
     <section><div class="wrap">
+      ${t(S.about.slogan) ? `<p class="slogan">${T(S.about.slogan)}</p>` : ""}
       <p class="lead">${T(S.about.text)}</p>
     </div></section>
     <section style="padding-top:0"><div class="wrap">

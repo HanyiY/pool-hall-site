@@ -5,11 +5,12 @@
 */
 window.SITE = {
   name: { zh: "JOY BILLIARDS", en: "JOY BILLIARDS" },
-  tagline: { zh: "台球、斯诺克、美食饮品，欢迎随时光临。", en: "Pool, snooker, food and drinks. Walk in anytime." },
+  tagline: { zh: "提升每一次体验，享受每一份 JOY。", en: "Enhance your experience, embrace your joy." },
   intro: {
-    zh: "这里是球房的基本介绍：开业时间、球台数量和品牌、环境特色等。",
-    en: "A short introduction to the hall: when it opened, how many tables and which brand, what makes it special."
+    zh: "JOY BILLIARDS 位于纽约法拉盛，是一家专注于中式八球与斯诺克的高品质专业台球空间。店内配备专业级 JOY 中式八球台及星牌斯诺克球台，为休闲玩家、资深爱好者及职业选手提供现代、舒适且兼具竞技水准的击球环境。",
+    en: "JOY BILLIARDS is a premium billiards destination in Flushing, Queens, specializing in Heyball (Chinese 8-Ball) and Snooker. Featuring professional-grade JOY Heyball tables and Xingpai Snooker tables, we provide a modern, comfortable, and competitive environment for casual players, serious enthusiasts, and professional competitors alike."
   },
+  logo: "images/logo.jpg",
   city: { zh: "纽约法拉盛", en: "Flushing, NY" },
   address: "134-23 35th Ave, Flushing, NY 11354",
   mapsUrl: "https://www.google.com/maps/place/JOY+BILLIARDS/@40.7645223,-73.8348033,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2614642a02e0d:0x949b999817a199b2!8m2!3d40.7645183!4d-73.8322284!16s%2Fg%2F11zdp22wdm",
@@ -33,10 +34,8 @@ window.SITE = {
   happyHour: { day: { zh: "周一 – 周四", en: "Mon – Thu" }, time: "1 PM – 6 PM" },
 
   about: {
-    text: {
-      zh: "关于我们的介绍：球房的故事、教练团队、比赛资质等。",
-      en: "About us: the story of the hall, coaches, and tournament credentials."
-    },
+    slogan: { zh: "提升每一次体验，享受每一份 JOY。", en: "Enhance your experience, embrace your joy." },
+    text: {"zh": "JOY BILLIARDS 位于纽约法拉盛，是一家专注于中式八球与斯诺克的高品质专业台球空间。\n\n店内配备专业级 JOY 中式八球台及星牌斯诺克球台，为休闲玩家、资深爱好者及职业选手提供现代、舒适且兼具竞技水准的击球环境。\n\n在台球之外，JOY BILLIARDS 将竞技、训练、社交与娱乐融为一体。客人可以在打球的同时享用啤酒、鸡尾酒及其他饮品。我们也长期举办联赛、专业赛事、私人活动及各类高水平竞技活动。\n\n我们的愿景，是打造纽约最具代表性的专业台球目的地之一。", "en": "JOY BILLIARDS is a premium billiards destination in Flushing, Queens, specializing in Heyball (Chinese 8-Ball) and Snooker.\n\nFeaturing professional-grade JOY Heyball tables and Xingpai Snooker tables, we provide a modern, comfortable, and competitive environment for casual players, serious enthusiasts, and professional competitors alike.\n\nBeyond the game, JOY BILLIARDS brings together competition, training, social experiences, and entertainment. Guests can enjoy beer, cocktails, and other beverages while playing, while our venue regularly hosts leagues, tournaments, private events, and professional-level competitions.\n\nOur vision is to create one of New York City’s premier destinations for cue sports."},
     certs: [
       // { img: "images/certs/cert-1.jpg", title: { zh: "证书名称", en: "Certificate name" } }
     ]

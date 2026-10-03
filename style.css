@@ -17,6 +17,7 @@ img{max-width:100%}
 .nav{position:sticky;top:0;z-index:50;background:var(--felt-deep);color:#fff}
 .nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .brand{font-family:var(--display);font-weight:800;font-size:1.2rem;text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand img{height:26px;width:auto;display:block;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
 .links{display:flex;gap:4px}
 .links a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;color:#d6ebe2}
 .links a:hover{color:#fff;background:#ffffff14}
@@ -54,6 +55,7 @@ section{padding:56px 0}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.01em;margin:0 0 20px}
 h3{font-family:var(--display);margin:0}
 .lead{font-size:1.15rem;max-width:62ch;margin:0;white-space:pre-line}
+.slogan{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-.01em;color:var(--felt);margin:0 0 20px;text-transform:uppercase}
 .card{background:var(--card);border-radius:16px;padding:22px}
 .grid2{display:grid;gap:24px}
 @media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
