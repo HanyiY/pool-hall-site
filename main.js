@@ -119,12 +119,15 @@ const RENDER = {
     return `
     <header class="hero" style="background-image:url('${esc(S.heroImage)}')">
       <div class="wrap">
-        <h1>${T(S.name)}</h1>
-        <p>${T(S.tagline)}</p>
-        <div class="btns">
-          <a class="btn primary" href="${esc(mapsUrl())}" target="_blank" rel="noopener">${T(UI.directions)}</a>
-          <a class="btn ghost" href="tel:${esc(S.phoneRaw)}">${T(UI.call)}</a>
+        <div>
+          <h1>${T(S.name)}</h1>
+          <p>${T(S.tagline)}</p>
+          <div class="btns">
+            <a class="btn primary" href="${esc(mapsUrl())}" target="_blank" rel="noopener">${T(UI.directions)}</a>
+            <a class="btn ghost" href="tel:${esc(S.phoneRaw)}">${T(UI.call)}</a>
+          </div>
         </div>
+        ${S.heroArt ? `<img class="hero-art" src="${esc(S.heroArt)}" alt="Meet me at JOY">` : ""}
       </div>
     </header>
     <section><div class="wrap">

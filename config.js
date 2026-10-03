@@ -17,6 +17,7 @@ window.SITE = {
   phone: "(929) 993-7777",
   phoneRaw: "+19299937777",
   heroImage: "images/hero.jpg",
+  heroArt: "images/meet-me-at-joy.png",   // handwritten slogan shown on the Home photo
 
   wechat: { id: "9299937777", qr: "images/wechat-qr.jpg" },
   socials: [
