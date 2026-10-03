@@ -4,7 +4,7 @@
   Leave a field as "" to hide it.
 */
 window.SITE = {
-  name: { zh: "你的球房", en: "Your Pool Hall" },
+  name: { zh: "JOY BILLIARDS", en: "JOY BILLIARDS" },
   tagline: { zh: "台球、斯诺克、美食饮品，欢迎随时光临。", en: "Pool, snooker, food and drinks. Walk in anytime." },
   intro: {
     zh: "这里是球房的基本介绍：开业时间、球台数量和品牌、环境特色等。",
@@ -12,7 +12,7 @@ window.SITE = {
   },
   city: { zh: "城市", en: "City, ST" },
   address: "123 Main St, City, ST 00000",
-  mapsUrl: "",              // paste the Google Maps link here
+  mapsUrl: "https://www.google.com/maps/place/JOY+BILLIARDS/@40.7645223,-73.8348033,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2614642a02e0d:0x949b999817a199b2!8m2!3d40.7645183!4d-73.8322284!16s%2Fg%2F11zdp22wdm",
   phone: "(555) 123-4567",
   phoneRaw: "+15551234567",
   heroImage: "images/hero.jpg",
@@ -73,21 +73,678 @@ window.SITE = {
 
   food: [
     {
-      category: { zh: "小吃", en: "Snacks" },
-      items: [
-        { name: { zh: "菜品名称", en: "Dish name" }, desc: { zh: "简短描述", en: "Short description" }, price: "$0.00" }
+      "category": {
+        "zh": "碟头饭",
+        "en": "Rice Plates"
+      },
+      "note": {
+        "zh": "每款 $22",
+        "en": "$22 each"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "咖喱牛腩饭",
+            "en": "Beef brisket over rice w/ curry sauce"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选牛肉、鸡片、鱼柳、猪扒",
+            "en": "Choice of beef, chicken, fish fillet or pork chop"
+          }
+        },
+        {
+          "name": {
+            "zh": "黑椒牛柳饭",
+            "en": "Beef tenderloin over rice w/ black pepper sauce"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选牛肉、鸡片、鱼柳、猪扒",
+            "en": "Choice of beef brisket, chicken, fish fillet or pork chop"
+          }
+        },
+        {
+          "name": {
+            "zh": "中式牛柳饭",
+            "en": "Beef tenderloin over rice w/ A1 sauce"
+          },
+          "price": "$22"
+        },
+        {
+          "name": {
+            "zh": "京都肉排饭",
+            "en": "Sweet & sour spare rib over rice"
+          },
+          "price": "$22"
+        },
+        {
+          "name": {
+            "zh": "粟米鱼柳饭",
+            "en": "Fried fish fillet over rice w/ cream corn sauce"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选肉片、鸡扒、猪扒",
+            "en": "Choice of pork, chicken or pork chop"
+          }
+        },
+        {
+          "name": {
+            "zh": "洋葱猪扒饭",
+            "en": "Pork chop over rice w/ sautéed onion"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选鸡扒、煎牛扒",
+            "en": "Choice of chicken or beef steak"
+          }
+        },
+        {
+          "name": {
+            "zh": "甜酸咕噜肉饭",
+            "en": "Sweet & sour pork over rice"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选鸡球",
+            "en": "Choice of chicken"
+          }
+        },
+        {
+          "name": {
+            "zh": "酸菜鸡丝饭",
+            "en": "Shredded chicken over rice w/ pickled cabbage"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选肉丝、牛肉丝",
+            "en": "Choice of shredded pork or beef"
+          }
+        },
+        {
+          "name": {
+            "zh": "时菜排骨饭",
+            "en": "Pork rib over rice w/ seasonal vegetables"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选牛肉、肉片、鸡片",
+            "en": "Choice of sliced beef, pork or chicken"
+          }
+        },
+        {
+          "name": {
+            "zh": "凉瓜牛肉饭",
+            "en": "Sliced beef over rice w/ bitter cucumber"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选牛腩、排骨、鱼片",
+            "en": "Choice of beef brisket, spare rib or fish"
+          }
+        },
+        {
+          "name": {
+            "zh": "豉汁鸡球饭",
+            "en": "Chicken over rice w/ black bean sauce"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选排骨、牛肉、猪扒、肉片、鱼片",
+            "en": "Choice of spare ribs, sliced beef, sliced pork, pork chop or fish"
+          }
+        },
+        {
+          "name": {
+            "zh": "番茄牛肉饭",
+            "en": "Sliced beef over rice w/ tomato"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选肉片、鸡片",
+            "en": "Choice of pork or chicken"
+          }
+        },
+        {
+          "name": {
+            "zh": "西芹兰牛肉饭",
+            "en": "Sliced beef over rice w/ broccoli"
+          },
+          "price": "$22",
+          "desc": {
+            "zh": "可选肉片、鸡片",
+            "en": "Choice of pork or chicken"
+          }
+        },
+        {
+          "name": {
+            "zh": "椒盐肉排饭",
+            "en": "Deep-fried pork chop w/ salt and pepper over rice"
+          },
+          "price": "$22"
+        },
+        {
+          "name": {
+            "zh": "田园杂菜饭",
+            "en": "Sautéed assorted vegetables over rice"
+          },
+          "price": "$22"
+        }
       ]
     },
     {
-      category: { zh: "饮品", en: "Drinks" },
-      items: [
-        { name: { zh: "饮品名称", en: "Drink name" }, price: "$0.00" }
+      "category": {
+        "zh": "粉面炒饭",
+        "en": "Noodles & Fried Rice"
+      },
+      "note": {
+        "zh": "每款 $24",
+        "en": "$24 each"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "滑蛋牛河",
+            "en": "Sliced beef w/ scrambled egg on flat noodles"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选鸡片、鱼柳",
+            "en": "Choice of sliced chicken or fried fish fillets"
+          }
+        },
+        {
+          "name": {
+            "zh": "滑蛋虾仁炒河",
+            "en": "Shrimp w/ scrambled egg on flat noodles"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选配饭",
+            "en": "Also available over rice"
+          }
+        },
+        {
+          "name": {
+            "zh": "豉椒牛河",
+            "en": "Sliced beef w/ black bean sauce on flat noodles"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选肉片、鸡片、鱼片",
+            "en": "Choice of sliced pork, sliced chicken or fish"
+          }
+        },
+        {
+          "name": {
+            "zh": "肉丝炒面",
+            "en": "Shredded pork pan fried noodles"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选鸡丝、牛肉丝",
+            "en": "Choice of shredded chicken or beef"
+          }
+        },
+        {
+          "name": {
+            "zh": "时菜肉片炒面",
+            "en": "Sliced pork pan fried noodles"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选牛肉、鸡球、排骨",
+            "en": "Choice of sliced beef, chicken or spare rib"
+          }
+        },
+        {
+          "name": {
+            "zh": "干炒牛河",
+            "en": "Stir-fried rice noodles w/ sliced beef"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选肉片、鸡片",
+            "en": "Choice of sliced pork or chicken"
+          }
+        },
+        {
+          "name": {
+            "zh": "星洲炒米粉",
+            "en": "Singapore style fried rice vermicelli"
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "厦门炒米粉",
+            "en": "Fried rice vermicelli w/ sweet & sour sauce"
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "扬州炒饭",
+            "en": "Classic fried rice w/ eggs, shrimp, BBQ pork, etc."
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "火腿烟肉西兰花炒饭",
+            "en": "Fried rice w/ eggs, ham, bacon & chopped broccoli"
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "虾炒饭",
+            "en": "Fried rice w/ eggs & shrimp"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选鸡、碎牛肉",
+            "en": "Choice of chicken or beef"
+          }
+        },
+        {
+          "name": {
+            "zh": "生炒牛肉饭",
+            "en": "Fried rice w/ eggs & minced beef"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选鸡肉、猪肉",
+            "en": "Choice of minced chicken or pork"
+          }
+        },
+        {
+          "name": {
+            "zh": "菠萝鸡粒炒饭",
+            "en": "Fried rice w/ pineapple and diced chicken"
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "菠萝虾粒炒饭",
+            "en": "Fried rice w/ pineapple and shrimp"
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "罗汉斋炒面",
+            "en": "Vegetarian pan fried noodles"
+          },
+          "price": "$24",
+          "desc": {
+            "zh": "可选河粉、饭",
+            "en": "Choice of rice noodles or rice"
+          }
+        },
+        {
+          "name": {
+            "zh": "咸鱼鸡粒炒饭",
+            "en": "Fried rice w/ eggs, salted fish & diced chicken"
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "北菇干烧伊面",
+            "en": "Stir-fried E-Fu noodles w/ straw mushroom"
+          },
+          "price": "$24"
+        },
+        {
+          "name": {
+            "zh": "豉油皇炒面",
+            "en": "Pan fried noodles with soy sauce"
+          },
+          "price": "$24"
+        }
+      ]
+    },
+    {
+      "category": {
+        "zh": "经典中餐",
+        "en": "Chinese Classics"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "锅包肉",
+            "en": "Crispy Sweet and Sour Pork"
+          },
+          "price": "$18.99"
+        },
+        {
+          "name": {
+            "zh": "溜肉段",
+            "en": "Sautéed Fried Pork"
+          },
+          "price": "$18.99"
+        },
+        {
+          "name": {
+            "zh": "宫保鸡丁",
+            "en": "Kung Pao Chicken"
+          },
+          "price": "$17.99"
+        },
+        {
+          "name": {
+            "zh": "木须肉",
+            "en": "Sautéed Pork, Eggs and Black Fungus"
+          },
+          "price": "$16.99"
+        },
+        {
+          "name": {
+            "zh": "回锅肉",
+            "en": "Sautéed Pork Slices"
+          },
+          "price": "$17.99"
+        },
+        {
+          "name": {
+            "zh": "鱼香肉丝",
+            "en": "Sautéed Shredded Pork with Yu Shiang Sauce"
+          },
+          "price": "$16.99"
+        },
+        {
+          "name": {
+            "zh": "香辣肉丝",
+            "en": "Sautéed Shredded Pork and Coriander"
+          },
+          "price": "$18.99"
+        },
+        {
+          "name": {
+            "zh": "糖醋排骨",
+            "en": "Sweet and Sour Pork Ribs"
+          },
+          "price": "$18.99"
+        },
+        {
+          "name": {
+            "zh": "地三鲜",
+            "en": "Sautéed Eggplant, Potato and Green Pepper"
+          },
+          "price": "$17.99"
+        },
+        {
+          "name": {
+            "zh": "干煸四季豆",
+            "en": "Stir-fried String Beans"
+          },
+          "price": "$14.99"
+        },
+        {
+          "name": {
+            "zh": "干锅花菜",
+            "en": "Dry Pot Sautéed Cauliflower"
+          },
+          "price": "$16.99"
+        },
+        {
+          "name": {
+            "zh": "干锅土豆片",
+            "en": "Dry Pot Sautéed Potato Slices"
+          },
+          "price": "$15.99"
+        },
+        {
+          "name": {
+            "zh": "西红柿炒鸡蛋",
+            "en": "Stir-fried Tomato and Scrambled Eggs"
+          },
+          "price": "$15.99"
+        }
+      ]
+    },
+    {
+      "category": {
+        "zh": "下酒菜",
+        "en": "Drinks-Accompanying Dishes"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "炸鲜菇",
+            "en": "Fried Fresh Mushrooms"
+          },
+          "price": "$15.99"
+        },
+        {
+          "name": {
+            "zh": "辣子鸡",
+            "en": "Sautéed Chicken in Spicy Sauce"
+          },
+          "price": "$19.99"
+        },
+        {
+          "name": {
+            "zh": "香辣鸡中翅",
+            "en": "Sautéed Chicken Wings in Spicy Sauce"
+          },
+          "price": "$21.99"
+        },
+        {
+          "name": {
+            "zh": "软炸里脊",
+            "en": "Fried Pork Tenderloin"
+          },
+          "price": "$19.99"
+        },
+        {
+          "name": {
+            "zh": "干煸鱿鱼须",
+            "en": "Stir-fried Squid"
+          },
+          "price": "$24.99"
+        },
+        {
+          "name": {
+            "zh": "干辣椒炒贝壳肉",
+            "en": "Stir-fried Clam Meat with Dried Chili"
+          },
+          "price": "$22.99"
+        },
+        {
+          "name": {
+            "zh": "香辣鹌鹑",
+            "en": "Fried Quail in Spicy Sauce"
+          },
+          "price": "$22.99"
+        },
+        {
+          "name": {
+            "zh": "炒月牙骨",
+            "en": "Fried Brittle Bone in Sweet and Sour Sauce"
+          },
+          "price": "$25.99"
+        }
+      ]
+    },
+    {
+      "category": {
+        "zh": "炒饭",
+        "en": "Fried Rice"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "牛肉炒饭",
+            "en": "Beef Fried Rice"
+          },
+          "price": "$14.99"
+        },
+        {
+          "name": {
+            "zh": "虾仁炒饭",
+            "en": "Shrimp Fried Rice"
+          },
+          "price": "$13.99"
+        },
+        {
+          "name": {
+            "zh": "蛋炒饭",
+            "en": "Egg Fried Rice"
+          },
+          "price": "$12.99"
+        },
+        {
+          "name": {
+            "zh": "米饭",
+            "en": "Steamed Rice"
+          },
+          "price": "$2.00"
+        }
+      ]
+    },
+    {
+      "category": {
+        "zh": "套餐",
+        "en": "Combos"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "鸡翅鸡腿薯条套餐",
+            "en": "Chicken & Fries"
+          },
+          "price": "$12.99"
+        },
+        {
+          "name": {
+            "zh": "炸虾薯条套餐",
+            "en": "Shrimp & Fries"
+          },
+          "price": "$12.99"
+        },
+        {
+          "name": {
+            "zh": "玉米热狗薯条套餐",
+            "en": "Corn Dog & Fries"
+          },
+          "price": "$8.99"
+        }
+      ]
+    },
+    {
+      "category": {
+        "zh": "快捷小食",
+        "en": "Quick Bites"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "经典薯条",
+            "en": "Classic French Fries"
+          },
+          "price": "$5.99"
+        },
+        {
+          "name": {
+            "zh": "玉米热狗",
+            "en": "Corn Dog"
+          },
+          "price": "$3.99"
+        },
+        {
+          "name": {
+            "zh": "香肠小食",
+            "en": "Sausage Bites"
+          },
+          "price": "$6.99"
+        },
+        {
+          "name": {
+            "zh": "方便面",
+            "en": "Instant Noodles"
+          },
+          "price": "$4.99",
+          "desc": {
+            "zh": "具体品牌及口味请咨询工作人员",
+            "en": "Ask our staff for available brands & flavors"
+          }
+        }
+      ]
+    },
+    {
+      "category": {
+        "zh": "酒吧人气",
+        "en": "Bar Favorites"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "鸡翅鸡腿",
+            "en": "Wings & Drumsticks"
+          },
+          "price": "$9.99",
+          "desc": {
+            "zh": "6只，口味请咨询工作人员",
+            "en": "6 pcs, ask our staff for available flavors"
+          }
+        },
+        {
+          "name": {
+            "zh": "香脆面包糠炸虾",
+            "en": "Crispy Panko Shrimp"
+          },
+          "price": "$8.99",
+          "desc": {
+            "zh": "6只，配蘸酱",
+            "en": "6 pcs, served with dipping sauce"
+          }
+        },
+        {
+          "name": {
+            "zh": "披萨",
+            "en": "Pizza"
+          },
+          "price": "$6.99",
+          "desc": {
+            "zh": "2片，口味请咨询工作人员",
+            "en": "2 slices, ask our staff for available flavors"
+          }
+        },
+        {
+          "name": {
+            "zh": "水果沙拉",
+            "en": "Fruit Salad"
+          },
+          "price": "$8.99"
+        }
+      ]
+    },
+    {
+      "category": {
+        "zh": "JOY 玩家拼盘",
+        "en": "JOY Player's Platter"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "JOY 玩家拼盘",
+            "en": "JOY Player's Platter"
+          },
+          "price": "$19.99",
+          "desc": {
+            "zh": "4只鸡翅/鸡腿 + 4只炸虾 + 2个玉米热狗 + 香肠小食 + 薯条",
+            "en": "4 wings/drumsticks + 4 panko shrimp + 2 corn dogs + sausage bites + fries"
+          }
+        }
       ]
     }
   ],
-  menuImages: [
-    // "images/food/menu-1.jpg", "images/food/menu-2.jpg"
-  ],
+  foodNote: { zh: "酱料供应及过敏原信息请咨询工作人员。", en: "Please ask our staff about available sauces and allergens." },
+  menuImages: ["images/food/menu-1.jpg", "images/food/menu-2.jpg"],
 
   gallery: [
     // { src: "images/gallery/opening-1.jpg", group: { zh: "开业", en: "Grand opening" }, caption: { zh: "", en: "" } }

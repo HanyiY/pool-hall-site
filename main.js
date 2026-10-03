@@ -178,7 +178,7 @@ const RENDER = {
       <div class="chips">${S.food.map((c, i) => `<a href="#cat-${i}">${T(c.category)}</a>`).join("")}</div>
       ${S.food.map((c, i) => `
         <div class="menu-cat" id="cat-${i}">
-          <h2>${T(c.category)}</h2>
+          <h2>${T(c.category)}${t(c.note) ? ` <small class="cat-note">${T(c.note)}</small>` : ""}</h2>
           <div class="items">${c.items.map(it => `
             <div class="item">
               ${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : ""}
@@ -187,6 +187,7 @@ const RENDER = {
             </div>`).join("")}
           </div>
         </div>`).join("")}
+      ${t(S.foodNote) ? `<p class="note">${T(S.foodNote)}</p>` : ""}
       ${menus.length ? `<p class="note"><button class="linkish" type="button" onclick='openLightbox(${esc(JSON.stringify(menus))}, 0)'>${T(UI.origMenu)}</button></p>` : ""}
     </div></section>`;
   },

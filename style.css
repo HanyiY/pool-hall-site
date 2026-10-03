@@ -40,7 +40,7 @@ img{max-width:100%}
 
 /* Hero (home) */
 .hero{position:relative;color:#fff;padding:120px 0 110px;background:var(--felt) center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a4332cc,#0a4332ee)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a4332e6 0%,#0a4332a6 55%,#0a433240 100%)}
 .hero .wrap{position:relative}
 .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,5rem);line-height:1;letter-spacing:-.02em;margin:0 0 16px}
 .hero p{font-size:1.2rem;max-width:34ch;margin:0 0 28px;color:#e0f0e9}
@@ -102,6 +102,7 @@ h3{font-family:var(--display);margin:0}
 .chips a:hover{background:var(--yellow)}
 .menu-cat{scroll-margin-top:80px}
 .menu-cat + .menu-cat{margin-top:36px}
+.cat-note{font:600 1rem var(--body);color:#241c00;background:var(--yellow);padding:3px 12px;border-radius:999px;vertical-align:middle;margin-left:8px;white-space:nowrap}
 .items{background:var(--card);border-radius:16px;padding:6px 22px}
 .item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
 .item:last-child{border-bottom:0}
