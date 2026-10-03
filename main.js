@@ -19,6 +19,8 @@ const UI = {
   wechat:     { zh: "微信",     en: "WeChat" },
   social:     { zh: "社交媒体", en: "Social" },
   certs:      { zh: "资质证书", en: "Certificates" },
+  upgrades:   { zh: "会员晋级", en: "Upgrades" },
+  terms:      { zh: "会员须知", en: "Member terms" },
   join:       { zh: "欢迎致电或添加微信办理会员。", en: "Call or message us on WeChat to join." },
   origMenu:   { zh: "查看原版菜单", en: "View original menu" },
   soon:       { zh: "照片即将上传", en: "Photo coming soon" },
@@ -160,17 +162,29 @@ const RENDER = {
   },
 
   membership(){
+    const M = S.membership;
     return pageHead("membership") + `
     <section><div class="wrap">
-      <div class="tiers">${S.membership.map(m => `
-        <div class="tier">
+      <div class="tiers">${M.tiers.map(m => `
+        <div class="tier" style="border-top-color:${esc(m.color || "var(--felt)")}">
           <h3>${T(m.name)}</h3>
           ${t(m.price) ? `<div class="fee">${T(m.price)}</div>` : ""}
           <ul>${(m.perks || []).map(p => `<li>${T(p)}</li>`).join("")}</ul>
+          ${t(m.note) ? `<p class="tier-note">${T(m.note)}</p>` : ""}
         </div>`).join("")}
       </div>
       <p class="note">${T(UI.join)} <a href="tel:${esc(S.phoneRaw)}">${esc(S.phone)}</a>${S.wechat && S.wechat.id ? ` · ${T(UI.wechat)}: ${esc(S.wechat.id)}` : ""}</p>
-    </div></section>`;
+    </div></section>
+    ${(M.upgrades || []).length ? `<section style="padding-top:0"><div class="wrap">
+      <h2>${T(UI.upgrades)}</h2>
+      <div class="grid2">${M.upgrades.map(u => `
+        <div class="card"><h3>${T(u.title)}</h3><ul class="plain">${u.rules.map(r => `<li>${T(r)}</li>`).join("")}</ul></div>`).join("")}
+      </div>
+    </div></section>` : ""}
+    ${(M.terms || []).length ? `<section style="padding-top:0"><div class="wrap">
+      <h2>${T(UI.terms)}</h2>
+      <ol class="terms">${M.terms.map(x => `<li>${T(x)}</li>`).join("")}</ol>
+    </div></section>` : ""}`;
   },
 
   food(){

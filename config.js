@@ -17,11 +17,11 @@ window.SITE = {
   phoneRaw: "+19299937777",
   heroImage: "images/hero.jpg",
 
-  wechat: { id: "your_wechat_id", qr: "images/wechat-qr.png" },
+  wechat: { id: "9299937777", qr: "images/wechat-qr.jpg" },
   socials: [
     { label: "Instagram", url: "" },
     { label: { zh: "小红书", en: "Xiaohongshu" }, url: "" },
-    { label: "Facebook", url: "" },
+    { label: "Facebook", url: "https://www.facebook.com/share/1BxPNs9fMA/" },
     { label: "TikTok", url: "" }
   ],
 
@@ -42,35 +42,177 @@ window.SITE = {
     ]
   },
 
-  membership: [
-    {
-      name: { zh: "银卡会员", en: "Silver" },
-      price: { zh: "$100 / 年", en: "$100 / year" },
-      perks: [
-        { zh: "福利一", en: "Perk one" },
-        { zh: "福利二", en: "Perk two" }
-      ]
-    },
-    {
-      name: { zh: "金卡会员", en: "Gold" },
-      price: { zh: "$200 / 年", en: "$200 / year" },
-      perks: [
-        { zh: "福利一", en: "Perk one" },
-        { zh: "福利二", en: "Perk two" },
-        { zh: "福利三", en: "Perk three" }
-      ]
-    },
-    {
-      name: { zh: "钻石会员", en: "Diamond" },
-      price: { zh: "$500 / 年", en: "$500 / year" },
-      perks: [
-        { zh: "福利一", en: "Perk one" },
-        { zh: "福利二", en: "Perk two" },
-        { zh: "福利三", en: "Perk three" },
-        { zh: "福利四", en: "Perk four" }
-      ]
-    }
-  ],
+  membership: {
+    "tiers": [
+      {
+        "name": {
+          "zh": "金卡会员",
+          "en": "Gold"
+        },
+        "price": {
+          "zh": "充值 $300",
+          "en": "$300 recharge"
+        },
+        "color": "#b8893a",
+        "perks": [
+          {
+            "zh": "每月免费更换一次皮头",
+            "en": "One free tip replacement per month"
+          },
+          {
+            "zh": "优先订台",
+            "en": "Priority table reservations"
+          },
+          {
+            "zh": "球台时间享受 10% 折扣",
+            "en": "10% discount on table time"
+          },
+          {
+            "zh": "指定球台个人练习时间享受 50% 折扣",
+            "en": "50% discount on personal practice time on designated tables"
+          }
+        ]
+      },
+      {
+        "name": {
+          "zh": "铂金会员",
+          "en": "Platinum"
+        },
+        "price": {
+          "zh": "充值 $500",
+          "en": "$500 recharge"
+        },
+        "color": "#9a9a9a",
+        "perks": [
+          {
+            "zh": "每月免费更换三次皮头",
+            "en": "Three free tip replacements per month"
+          },
+          {
+            "zh": "优先订台",
+            "en": "Priority table reservations"
+          },
+          {
+            "zh": "每年一次球杆保养",
+            "en": "One cue refurbishment per year"
+          },
+          {
+            "zh": "球台时间享受 20% 折扣",
+            "en": "20% discount on table time"
+          },
+          {
+            "zh": "指定球台个人练习时间享受 50% 折扣",
+            "en": "50% discount on personal practice time on designated tables"
+          },
+          {
+            "zh": "可参加现金挑战赛或现金活动",
+            "en": "Access to cash challenge matches and cash events"
+          }
+        ],
+        "note": {
+          "zh": "球杆保养仅限油性漆面或非封闭漆面的实木球杆。",
+          "en": "Cue refurbishment is limited to oil-finished or non-lacquered wooden cues only."
+        }
+      },
+      {
+        "name": {
+          "zh": "黑金会员",
+          "en": "Black Elite"
+        },
+        "price": {
+          "zh": "充值 $2,000",
+          "en": "$2,000 recharge"
+        },
+        "color": "#151515",
+        "perks": [
+          {
+            "zh": "不限次数免费更换皮头",
+            "en": "Unlimited tip replacements"
+          },
+          {
+            "zh": "优先订台",
+            "en": "Priority table reservations"
+          },
+          {
+            "zh": "每年两次球杆保养",
+            "en": "Two cue refurbishments per year"
+          },
+          {
+            "zh": "球台时间享受 30% 折扣",
+            "en": "30% discount on table time"
+          },
+          {
+            "zh": "指定球台个人练习时间享受 50% 折扣",
+            "en": "50% discount on personal practice time on designated tables"
+          },
+          {
+            "zh": "可参加现金挑战赛或现金活动",
+            "en": "Access to cash challenge matches and cash events"
+          },
+          {
+            "zh": "未来明星见面会优先参加；本店举办时免费入场",
+            "en": "Priority access to star meet-and-greet events; free admission when hosted by the club"
+          }
+        ],
+        "note": {
+          "zh": "球杆保养仅限油性漆面或非封闭漆面的实木球杆。",
+          "en": "Cue refurbishment is limited to oil-finished or non-lacquered wooden cues only."
+        }
+      }
+    ],
+    "upgrades": [
+      {
+        "title": {
+          "zh": "金卡 → 铂金",
+          "en": "Gold → Platinum"
+        },
+        "rules": [
+          {
+            "zh": "单月有效消费满 $1,000",
+            "en": "$1,000+ qualifying spending in one month"
+          },
+          {
+            "zh": "或季度有效消费满 $2,500",
+            "en": "or $2,500+ in one quarter"
+          }
+        ]
+      },
+      {
+        "title": {
+          "zh": "铂金 → 黑金",
+          "en": "Platinum → Black Elite"
+        },
+        "rules": [
+          {
+            "zh": "单月有效消费满 $1,500",
+            "en": "$1,500+ qualifying spending in one month"
+          },
+          {
+            "zh": "或季度有效消费满 $5,000",
+            "en": "or $5,000+ in one quarter"
+          }
+        ]
+      }
+    ],
+    "terms": [
+      {
+        "zh": "晋级以本店会员系统记录的有效消费为准；台球器材、消耗品、比赛报名费不计入。",
+        "en": "Upgrades are based on qualifying spending in the club's membership system. Billiard equipment, consumables and tournament entry fees don't count."
+      },
+      {
+        "zh": "充值为等额充值，不含赠送金额；一经充值不可退款、不可兑换现金，法律另有规定除外。",
+        "en": "Recharges are applied at face value with no bonus credit, and are non-refundable with no cash value, except where required by law."
+      },
+      {
+        "zh": "会员卡仅限本人使用，不得转借、转让、共享或出售。",
+        "en": "The membership card is for personal use only and may not be lent, transferred, shared or sold."
+      },
+      {
+        "zh": "会员折扣及权益以指定时间、指定球台及实际可用情况为准。本店保留解释和调整会员规则的权利。",
+        "en": "Discounts and benefits are subject to designated times, designated tables and availability. The club may interpret and adjust these rules."
+      }
+    ]
+  },
 
   food: [
     {
