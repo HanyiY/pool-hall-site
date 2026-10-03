@@ -12,6 +12,7 @@ const UI = {
   call:       { zh: "致电",     en: "Call" },
   welcome:    { zh: "欢迎光临", en: "Welcome" },
   hours:      { zh: "营业时间", en: "Hours" },
+  happyHour:  { zh: "欢乐时光", en: "Happy hour" },
   findUs:     { zh: "联系我们", en: "Find us" },
   address:    { zh: "地址",     en: "Address" },
   phone:      { zh: "电话",     en: "Phone" },
@@ -132,6 +133,7 @@ const RENDER = {
       <div class="card">
         <h2>${T(UI.hours)}</h2>
         <ul class="hours">${S.hours.map(h => `<li><span>${T(h.day)}</span><span>${T(h.time)}</span></li>`).join("")}</ul>
+        ${S.happyHour ? `<p class="happy"><b>${T(UI.happyHour)}</b><span>${T(S.happyHour.day)} · ${T(S.happyHour.time)}</span></p>` : ""}
       </div>
       <div class="card contact">
         <h2 style="margin-bottom:4px">${T(UI.findUs)}</h2>
@@ -218,6 +220,7 @@ function addJsonLd(){
     "@context": "https://schema.org", "@type": "EntertainmentBusiness",
     name: S.name.en, description: S.tagline.en, telephone: S.phoneRaw, address: S.address,
     url: location.href, hasMap: mapsUrl(),
+    openingHours: ["Mo-Th 13:00-01:00", "Fr-Sa 13:00-03:00", "Su 13:00-02:00"],
     sameAs: (S.socials || []).map(x => x.url).filter(Boolean)
   });
   document.head.appendChild(s);

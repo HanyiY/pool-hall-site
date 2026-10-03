@@ -10,11 +10,11 @@ window.SITE = {
     zh: "这里是球房的基本介绍：开业时间、球台数量和品牌、环境特色等。",
     en: "A short introduction to the hall: when it opened, how many tables and which brand, what makes it special."
   },
-  city: { zh: "城市", en: "City, ST" },
-  address: "123 Main St, City, ST 00000",
+  city: { zh: "纽约法拉盛", en: "Flushing, NY" },
+  address: "134-23 35th Ave, Flushing, NY 11354",
   mapsUrl: "https://www.google.com/maps/place/JOY+BILLIARDS/@40.7645223,-73.8348033,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2614642a02e0d:0x949b999817a199b2!8m2!3d40.7645183!4d-73.8322284!16s%2Fg%2F11zdp22wdm",
-  phone: "(555) 123-4567",
-  phoneRaw: "+15551234567",
+  phone: "(929) 993-7777",
+  phoneRaw: "+19299937777",
   heroImage: "images/hero.jpg",
 
   wechat: { id: "your_wechat_id", qr: "images/wechat-qr.png" },
@@ -26,10 +26,11 @@ window.SITE = {
   ],
 
   hours: [
-    { day: { zh: "周一 – 周四", en: "Mon – Thu" }, time: "4 PM – 12 AM" },
-    { day: { zh: "周五 – 周六", en: "Fri – Sat" }, time: "2 PM – 2 AM" },
-    { day: { zh: "周日", en: "Sun" }, time: "2 PM – 11 PM" }
+    { day: { zh: "周一 – 周四", en: "Mon – Thu" }, time: "1 PM – 1 AM" },
+    { day: { zh: "周五 – 周六", en: "Fri – Sat" }, time: "1 PM – 3 AM" },
+    { day: { zh: "周日", en: "Sun" }, time: "1 PM – 2 AM" }
   ],
+  happyHour: { day: { zh: "周一 – 周四", en: "Mon – Thu" }, time: "1 PM – 6 PM" },
 
   about: {
     text: {
