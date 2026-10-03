@@ -160,45 +160,7 @@ window.SITE = {
         }
       }
     ],
-    "upgrades": [
-      {
-        "title": {
-          "zh": "金卡 → 铂金",
-          "en": "Gold → Platinum"
-        },
-        "rules": [
-          {
-            "zh": "单月有效消费满 $1,000",
-            "en": "$1,000+ qualifying spending in one month"
-          },
-          {
-            "zh": "或季度有效消费满 $2,500",
-            "en": "or $2,500+ in one quarter"
-          }
-        ]
-      },
-      {
-        "title": {
-          "zh": "铂金 → 黑金",
-          "en": "Platinum → Black Elite"
-        },
-        "rules": [
-          {
-            "zh": "单月有效消费满 $1,500",
-            "en": "$1,500+ qualifying spending in one month"
-          },
-          {
-            "zh": "或季度有效消费满 $5,000",
-            "en": "or $5,000+ in one quarter"
-          }
-        ]
-      }
-    ],
     "terms": [
-      {
-        "zh": "晋级以本店会员系统记录的有效消费为准；台球器材、消耗品、比赛报名费不计入。",
-        "en": "Upgrades are based on qualifying spending in the club's membership system. Billiard equipment, consumables and tournament entry fees don't count."
-      },
       {
         "zh": "充值为等额充值，不含赠送金额；一经充值不可退款、不可兑换现金，法律另有规定除外。",
         "en": "Recharges are applied at face value with no bonus credit, and are non-refundable with no cash value, except where required by law."
