@@ -214,6 +214,7 @@ const RENDER = {
     const menus = S.menuImages || [];
     return pageHead("food") + `
     <section><div class="wrap">
+      ${(S.foodPhotos || []).length ? `<div class="food-photos">${tiles(S.foodPhotos.map(src => ({ src })), "tall food")}</div>` : ""}
       <div class="chips">${S.food.map((c, i) => `<a href="#cat-${i}">${T(c.category)}</a>`).join("")}</div>
       ${S.food.map((c, i) => `
         <div class="menu-cat" id="cat-${i}">
@@ -243,7 +244,7 @@ const RENDER = {
     return pageHead("gallery") + `
     <section><div class="wrap">
       ${groups.length
-        ? groups.map(g => `<div class="group">${g.key ? `<h2>${esc(g.key)}</h2>` : ""}${tiles(g.items)}</div>`).join("")
+        ? groups.map(g => `<div class="group">${g.key ? `<h2>${esc(g.key)}</h2>` : ""}${tiles(g.items, g.items[0].tall ? "tall" : "")}</div>`).join("")
         : tiles([])}
     </div></section>`;
   }

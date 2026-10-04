@@ -84,7 +84,11 @@ h3{font-family:var(--display);margin:0}
 /* Certificates and gallery */
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media (min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:960px){.tiles.cert{grid-template-columns:repeat(4,1fr)}}
+.tiles.tall img{aspect-ratio:3/4}
+@media (min-width:960px){.tiles.cert,.tiles.tall{grid-template-columns:repeat(4,1fr)}}
+.food-photos{margin-bottom:32px}
+.tiles.food img{aspect-ratio:1}
+@media (min-width:760px){.tiles.food{grid-template-columns:repeat(3,1fr)}}
 .tile{margin:0;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#cfdcd8,#e3ebe8);position:relative}
 .tile button{all:unset;cursor:zoom-in;display:block;width:100%}
 .tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
