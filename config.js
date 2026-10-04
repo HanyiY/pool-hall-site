@@ -57,6 +57,7 @@ window.SITE = {
           "en": "$300 recharge"
         },
         "color": "#f0c75e",
+        "label": { "en": "Gold Member", "zh": "黄金会员" },
         "perks": [
           {
             "zh": "每月免费更换一次皮头",
@@ -86,6 +87,7 @@ window.SITE = {
           "en": "$500 recharge"
         },
         "color": "#8fe3e8",
+        "label": { "en": "Platinum Member", "zh": "铂金会员" },
         "perks": [
           {
             "zh": "每月免费更换三次皮头",
@@ -127,6 +129,7 @@ window.SITE = {
           "en": "$2,000 recharge"
         },
         "color": "#151515",
+        "label": { "en": "Black Member", "zh": "黑金会员" },
         "perks": [
           {
             "zh": "不限次数免费更换皮头",

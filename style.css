@@ -98,7 +98,9 @@ h3{font-family:var(--display);margin:0}
 .tiers{display:grid;gap:18px}
 @media (min-width:760px){.tiers{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 .tier{background:var(--card);border-radius:18px;padding:26px;border-top:6px solid var(--felt);display:flex;flex-direction:column}
-.tier .crown{width:76px;height:auto;display:block;margin:0 0 12px}
+.tier-head{text-align:center}
+.tier .crown{width:84px;height:auto;display:block;margin:0 auto 4px}
+.tier-label span{display:inline-block;margin-top:4px;background:#111;color:#fff;font:700 1.1rem var(--display);padding:5px 16px;letter-spacing:.01em}
 .tier h3{font-size:1.4rem}
 .tier .fee{font-family:var(--display);font-weight:800;font-size:1.8rem;margin:8px 0 14px}
 .tier ul{margin:0;padding:0;list-style:none}

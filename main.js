@@ -185,9 +185,13 @@ const RENDER = {
     <section><div class="wrap">
       <div class="tiers">${M.tiers.map(m => `
         <div class="tier" style="border-top-color:${esc(m.color || "var(--felt)")}">
-          ${crown(m.color || "#0e5a43")}
-          <h3>${T(m.name)}</h3>
-          ${t(m.price) ? `<div class="fee">${T(m.price)}</div>` : ""}
+          <div class="tier-head">
+            ${crown(m.color || "#0e5a43")}
+            ${m.label
+              ? `<div class="tier-label"><span>${T(m.label)}</span></div>`
+              : `<h3>${T(m.name)}</h3>`}
+            ${t(m.price) ? `<div class="fee">${T(m.price)}</div>` : ""}
+          </div>
           <ul>${(m.perks || []).map(p => `<li>${T(p)}</li>`).join("")}</ul>
           ${t(m.note) ? `<p class="tier-note">${T(m.note)}</p>` : ""}
         </div>`).join("")}
