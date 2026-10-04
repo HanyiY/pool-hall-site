@@ -5,7 +5,7 @@
 */
 window.SITE = {
   name: { zh: "JOY BILLIARDS", en: "JOY BILLIARDS" },
-  tagline: { zh: "提升每一次体验，享受每一份 JOY。", en: "Enhance your experience, embrace your joy." },
+  tagline: { zh: "提升你的体验，享受你的快乐。", en: "Enhance your experience, embrace your joy." },
   intro: {
     zh: "JOY BILLIARDS 位于纽约法拉盛，是一家专注于中式八球与斯诺克的高品质专业台球空间。店内配备专业级 JOY 中式八球台及星牌斯诺克球台，为休闲玩家、资深爱好者及职业选手提供现代、舒适且兼具竞技水准的击球环境。",
     en: "JOY BILLIARDS is a premium billiards destination in Flushing, Queens, specializing in Heyball (Chinese 8-Ball) and Snooker. Featuring professional-grade JOY Heyball tables and Xingpai Snooker tables, we provide a modern, comfortable, and competitive environment for casual players, serious enthusiasts, and professional competitors alike."
@@ -17,7 +17,7 @@ window.SITE = {
   phone: "(929) 993-7777",
   phoneRaw: "+19299937777",
   heroImage: "images/hero.jpg",
-  heroArt: "images/meet-me-at-joy.png",   // handwritten slogan shown on the Home photo
+  heroArt: "images/joy-mark.png",   // logo shown on the Home photo
 
   wechat: { id: "9299937777", qr: "images/wechat-qr.jpg" },
   socials: [
@@ -35,10 +35,13 @@ window.SITE = {
   happyHour: { day: { zh: "周一 – 周四", en: "Mon – Thu" }, time: "1 PM – 6 PM" },
 
   about: {
-    slogan: { zh: "提升每一次体验，享受每一份 JOY。", en: "Enhance your experience, embrace your joy." },
-    text: {"zh": "JOY BILLIARDS 位于纽约法拉盛，是一家专注于中式八球与斯诺克的高品质专业台球空间。\n\n店内配备专业级 JOY 中式八球台及星牌斯诺克球台，为休闲玩家、资深爱好者及职业选手提供现代、舒适且兼具竞技水准的击球环境。\n\n在台球之外，JOY BILLIARDS 将竞技、训练、社交与娱乐融为一体。客人可以在打球的同时享用啤酒、鸡尾酒及其他饮品。我们也长期举办联赛、专业赛事、私人活动及各类高水平竞技活动。\n\n我们的愿景，是打造纽约最具代表性的专业台球目的地之一。", "en": "JOY BILLIARDS is a premium billiards destination in Flushing, Queens, specializing in Heyball (Chinese 8-Ball) and Snooker.\n\nFeaturing professional-grade JOY Heyball tables and Xingpai Snooker tables, we provide a modern, comfortable, and competitive environment for casual players, serious enthusiasts, and professional competitors alike.\n\nBeyond the game, JOY BILLIARDS brings together competition, training, social experiences, and entertainment. Guests can enjoy beer, cocktails, and other beverages while playing, while our venue regularly hosts leagues, tournaments, private events, and professional-level competitions.\n\nOur vision is to create one of New York City’s premier destinations for cue sports."},
+    slogan: { zh: "提升你的体验，享受你的快乐。", en: "Enhance your experience, embrace your joy." },
+    text: {"zh": "JOY BILLIARDS 位于纽约法拉盛，是一家专注于中式八球与斯诺克的高品质专业台球空间。\n\n店内配备专业级 JOY 中式八球台及星牌斯诺克球台，为休闲玩家、资深爱好者及职业选手提供现代、舒适且兼具竞技水准的击球环境。\n\n在台球之外，JOY BILLIARDS 将竞技、训练、社交与娱乐融为一体。客人可以在打球的同时享用啤酒、鸡尾酒及其他饮品。我们也长期举办联赛、专业赛事、私人活动及各类高水平竞技活动。\n\n我们的愿景，是打造美国最具代表性的竞技专业台球俱乐部。", "en": "JOY BILLIARDS is a premium billiards destination in Flushing, Queens, specializing in Heyball (Chinese 8-Ball) and Snooker.\n\nFeaturing professional-grade JOY Heyball tables and Xingpai Snooker tables, we provide a modern, comfortable, and competitive environment for casual players, serious enthusiasts, and professional competitors alike.\n\nBeyond the game, JOY BILLIARDS brings together competition, training, social experiences, and entertainment. Guests can enjoy beer, cocktails, and other beverages while playing, while our venue regularly hosts leagues, tournaments, private events, and professional-level competitions.\n\nOur vision is to become America’s most iconic competitive billiards club."},
     certs: [
-      // { img: "images/certs/cert-1.jpg", title: { zh: "证书名称", en: "Certificate name" } }
+      { img: "images/certs/xingpai.jpg", title: { zh: "星牌 · 美国最佳战略合作伙伴", en: "Xingpai · Best Strategic Partner in the US" } },
+      { img: "images/certs/ting.jpg", title: { zh: "Ting 球杆 · 美国独家代理授权", en: "Ting Cue · Exclusive US Agent" } },
+      { img: "images/certs/peri.jpg", title: { zh: "PERI · 美国经销商授权", en: "PERI · Authorized US Dealer" } },
+      { img: "images/certs/liberwin.jpg", title: { zh: "利百文台呢 · 美国一级授权经销商", en: "Liber Win Cloth · Primary Authorized US Distributor" } }
     ]
   },
 
@@ -53,7 +56,7 @@ window.SITE = {
           "zh": "充值 $300",
           "en": "$300 recharge"
         },
-        "color": "#b8893a",
+        "color": "#f0c75e",
         "perks": [
           {
             "zh": "每月免费更换一次皮头",
@@ -82,7 +85,7 @@ window.SITE = {
           "zh": "充值 $500",
           "en": "$500 recharge"
         },
-        "color": "#9a9a9a",
+        "color": "#8fe3e8",
         "perks": [
           {
             "zh": "每月免费更换三次皮头",

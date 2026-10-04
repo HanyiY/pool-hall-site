@@ -5,6 +5,7 @@ const PAGE = document.body.dataset.page;
 const UI = {
   home:       { zh: "首页",     en: "Home" },
   about:      { zh: "关于我们", en: "About Us" },
+  products:   { zh: "产品",     en: "Our Products" },
   membership: { zh: "会员",     en: "Membership" },
   food:       { zh: "餐饮",     en: "Food" },
   gallery:    { zh: "相册",     en: "Gallery" },
@@ -23,11 +24,12 @@ const UI = {
   terms:      { zh: "会员须知", en: "Member terms" },
   join:       { zh: "欢迎致电或添加微信办理会员。", en: "Call or message us on WeChat to join." },
   origMenu:   { zh: "查看原版菜单", en: "View original menu" },
+  comingSoon: { zh: "敬请期待，产品页面正在筹备中。", en: "Coming soon. We're preparing this page." },
   soon:       { zh: "照片即将上传", en: "Photo coming soon" },
   close:      { zh: "关闭",     en: "Close" }
 };
 const PAGES = [
-  ["home", "index.html"], ["about", "about.html"], ["membership", "membership.html"],
+  ["home", "index.html"], ["about", "about.html"], ["products", "products.html"], ["membership", "membership.html"],
   ["food", "food.html"], ["gallery", "gallery.html"]
 ];
 
@@ -103,12 +105,17 @@ function closeLightbox(){ $("lightbox").hidden = true; }
 function tiles(items, extraClass = ""){
   if (!items.length) return `<div class="tiles">${Array(6).fill(`<div class="tile empty">${T(UI.soon)}</div>`).join("")}</div>`;
   const srcs = JSON.stringify(items.map(p => p.src)).replace(/"/g, "&quot;");
-  return `<div class="tiles">${items.map((p, i) => `
+  return `<div class="tiles ${extraClass}">${items.map((p, i) => `
     <figure class="tile ${extraClass}">
       <button type="button" onclick="openLightbox(${srcs}, ${i})"><img src="${esc(p.src)}" alt="${T(p.caption) || T(S.name)}" loading="lazy"></button>
       ${t(p.caption) ? `<figcaption>${T(p.caption)}</figcaption>` : ""}
     </figure>`).join("")}</div>`;
 }
+
+/* Crown icon for membership tiers */
+const crown = color => `<svg class="crown" viewBox="0 0 64 46" aria-hidden="true" fill="${esc(color)}">
+  <path d="M8 36 5 13l14 11 13-17 13 17 14-11-3 23z"/><rect x="8" y="38" width="48" height="7" rx="2"/>
+  <circle cx="5" cy="10" r="4"/><circle cx="32" cy="5" r="4.5"/><circle cx="59" cy="10" r="4"/></svg>`;
 
 /* ---------- Pages ---------- */
 function pageHead(key){ return `<header class="page-head"><div class="wrap"><h1>${T(UI[key])}</h1></div></header>`; }
@@ -127,7 +134,7 @@ const RENDER = {
             <a class="btn ghost" href="tel:${esc(S.phoneRaw)}">${T(UI.call)}</a>
           </div>
         </div>
-        ${S.heroArt ? `<img class="hero-art" src="${esc(S.heroArt)}" alt="Meet me at JOY">` : ""}
+        ${S.heroArt ? `<img class="hero-art" src="${esc(S.heroArt)}" alt="JOY BILLIARDS logo">` : ""}
       </div>
     </header>
     <section><div class="wrap">
@@ -165,12 +172,18 @@ const RENDER = {
     </div></section>`;
   },
 
+  products(){
+    return pageHead("products") + `
+    <section><div class="wrap"><p class="lead">${T(UI.comingSoon)}</p></div></section>`;
+  },
+
   membership(){
     const M = S.membership;
     return pageHead("membership") + `
     <section><div class="wrap">
       <div class="tiers">${M.tiers.map(m => `
         <div class="tier" style="border-top-color:${esc(m.color || "var(--felt)")}">
+          ${crown(m.color || "#0e5a43")}
           <h3>${T(m.name)}</h3>
           ${t(m.price) ? `<div class="fee">${T(m.price)}</div>` : ""}
           <ul>${(m.perks || []).map(p => `<li>${T(p)}</li>`).join("")}</ul>
