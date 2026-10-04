@@ -113,9 +113,11 @@ function tiles(items, extraClass = ""){
 }
 
 /* Crown icon for membership tiers */
-const crown = color => `<svg class="crown" viewBox="0 0 64 46" aria-hidden="true" fill="${esc(color)}">
-  <path d="M8 36 5 13l14 11 13-17 13 17 14-11-3 23z"/><rect x="8" y="38" width="48" height="7" rx="2"/>
-  <circle cx="5" cy="10" r="4"/><circle cx="32" cy="5" r="4.5"/><circle cx="59" cy="10" r="4"/></svg>`;
+const crown = color => `<svg class="crown" viewBox="0 0 118 82" aria-hidden="true" fill="${esc(color)}">
+  <path d="M21 67C18 55 13 44 7 35L12 33Q20 45 29 42L31 31H35L38 42Q48 42 55.5 25H62.5Q70 42 80 42L83 31H87L89 42Q98 45 106 33L111 35C105 44 100 55 97 67Z"/>
+  <path d="M21 69.5Q59 67.5 97 69.5V77Q59 75 21 77Z"/>
+  <circle cx="8" cy="30" r="6.5"/><circle cx="33" cy="27" r="4.5"/><circle cx="59" cy="17" r="8.5"/>
+  <circle cx="85" cy="27" r="4.5"/><circle cx="110" cy="30" r="6.5"/></svg>`;
 
 /* ---------- Pages ---------- */
 function pageHead(key){ return `<header class="page-head"><div class="wrap"><h1>${T(UI[key])}</h1></div></header>`; }
