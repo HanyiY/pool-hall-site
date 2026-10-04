@@ -113,14 +113,16 @@ function tiles(items, extraClass = ""){
 }
 
 /* Crown icon for membership tiers */
-const crown = color => `<svg class="crown" viewBox="0 0 118 82" aria-hidden="true" fill="${esc(color)}">
+/* Dark crowns get a light outline so they stay visible on the dark cards */
+const isDark = hex => { const n = parseInt(String(hex).slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 60; };
+const crown = color => `<svg class="crown" viewBox="-2 -2 122 86" aria-hidden="true" fill="${esc(color)}"${isDark(color) ? ' stroke="#d9dde3" stroke-width="1.6" stroke-linejoin="round"' : ""}>
   <path d="M21 67C18 55 13 44 7 35L12 33Q20 45 29 42L31 31H35L38 42Q48 42 55.5 25H62.5Q70 42 80 42L83 31H87L89 42Q98 45 106 33L111 35C105 44 100 55 97 67Z"/>
   <path d="M21 69.5Q59 67.5 97 69.5V77Q59 75 21 77Z"/>
   <circle cx="8" cy="30" r="6.5"/><circle cx="33" cy="27" r="4.5"/><circle cx="59" cy="17" r="8.5"/>
   <circle cx="85" cy="27" r="4.5"/><circle cx="110" cy="30" r="6.5"/></svg>`;
 
 /* ---------- Pages ---------- */
-function pageHead(key){ return `<header class="page-head"><div class="wrap"><h1>${T(UI[key])}</h1></div></header>`; }
+function pageHead(key){ return `<header class="page-head"><div class="wrap"><span class="eyebrow">JOY BILLIARDS</span><h1>${T(UI[key])}</h1></div></header>`; }
 
 const RENDER = {
   home(){
@@ -129,6 +131,7 @@ const RENDER = {
     <header class="hero" style="background-image:url('${esc(S.heroImage)}')">
       <div class="wrap">
         <div>
+          <span class="eyebrow">${T(S.city)}</span>
           <h1>${T(S.name)}</h1>
           <p>${T(S.tagline)}</p>
           <div class="btns">
@@ -147,7 +150,7 @@ const RENDER = {
       <div class="card">
         <h2>${T(UI.hours)}</h2>
         <ul class="hours">${S.hours.map(h => `<li><span>${T(h.day)}</span><span>${T(h.time)}</span></li>`).join("")}</ul>
-        ${S.happyHour ? `<p class="happy"><b>${T(UI.happyHour)}</b><span>${T(S.happyHour.day)} · ${T(S.happyHour.time)}</span></p>` : ""}
+        ${S.happyHour ? `<p class="happy"><b>${T(UI.happyHour)}</b><span><span class="d">${T(S.happyHour.day)}</span><span class="t">${T(S.happyHour.time)}</span></span></p>` : ""}
       </div>
       <div class="card contact">
         <h2 style="margin-bottom:4px">${T(UI.findUs)}</h2>
@@ -184,9 +187,9 @@ const RENDER = {
     return pageHead("membership") + `
     <section><div class="wrap">
       <div class="tiers">${M.tiers.map(m => `
-        <div class="tier" style="border-top-color:${esc(m.color || "var(--felt)")}">
+        <div class="tier" style="--tier:${isDark(m.color || "#d9b25f") ? "#e6e8eb" : esc(m.color || "#d9b25f")}">
           <div class="tier-head">
-            ${crown(m.color || "#0e5a43")}
+            ${crown(m.color || "#d9b25f")}
             ${m.label
               ? `<div class="tier-label"><span>${T(m.label)}</span></div>`
               : `<h3>${T(m.name)}</h3>`}
